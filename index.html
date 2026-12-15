@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>全球汽車性能圖鑑｜各國代表車款數據比較</title>
+    <meta
+      name="description"
+      content="彙整全球十大汽車製造國代表性性能車款，提供馬力、扭力、零百加速、極速、推重比與六軸雷達圖互動比較。"
+    />
+    <meta property="og:title" content="全球汽車性能圖鑑｜各國代表車款數據比較" />
+    <meta
+      property="og:description"
+      content="彙整全球十大汽車製造國代表性性能車款，提供馬力、扭力、零百加速、極速、推重比與六軸雷達圖互動比較。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#overview" class="brand-wordmark" data-route="overview">全球汽車性能圖鑑</a>
+
+        <nav class="main-nav" aria-label="主要導覽">
+          <a href="#overview" class="nav-link is-active" data-route="overview">性能總覽</a>
+          <a href="#garage" class="nav-link" data-route="garage">國家車庫</a>
+          <a href="#compare" class="nav-link" data-route="compare">對決儀表</a>
+          <a href="#leaderboard" class="nav-link" data-route="leaderboard">數據排行</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" id="header-duel-btn" class="btn btn-primary">
+            雙車對決 <span id="duel-count-inline" class="tabular-nums">(2)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 區塊一：主視覺旗艦展示與全球指標帶 -->
+      <section id="overview" class="section-hero" data-section="overview">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">橫跨歐亞美十國 · 工程實測基準</p>
+              <h1 class="hero-title">全球汽車工業的極限坐標</h1>
+              <p class="hero-lead">
+                從紐柏林北環的機械抓地力，到純電四馬達的瞬間爆發力。透過統一的動力、推重比與空氣力學指標，直接比對十個汽車製造強國的旗艦代表作。
+              </p>
+
+              <div class="hero-actions">
+                <a href="#compare" class="btn btn-primary" data-route-jump="compare">進入性能對決</a>
+                <a href="#garage" class="btn btn-secondary" data-route-jump="garage">瀏覽各國車庫</a>
+              </div>
+
+              <div class="hero-country-strip" aria-label="快速切換焦點國家">
+                <span class="strip-label">焦點國家切換</span>
+                <div id="hero-country-tabs" class="segmented-bar" role="tablist"></div>
+              </div>
+            </div>
+
+            <div class="hero-media-stage">
+              <figure class="hero-figure">
+                <div class="media-frame media-16-9" id="hero-media-frame">
+                  <img
+                    id="hero-car-image"
+                    src="images/germany/porsche-911-gt3-rs.jpg"
+                    alt="德國 Porsche 911 GT3 RS"
+                    referrerpolicy="no-referrer"
+                  />
+                  <div class="media-scrim"></div>
+                  <figcaption class="hero-caption">
+                    <div class="caption-meta" id="hero-car-meta">德國 · Stuttgart · 自然進氣水平對臥六缸</div>
+                    <div class="caption-title-row">
+                      <h2 id="hero-car-name" class="caption-title">Porsche 911 GT3 RS</h2>
+                      <button type="button" id="hero-inspect-btn" class="btn btn-ghost">查看規格檔案</button>
+                    </div>
+                  </figcaption>
+                </div>
+              </figure>
+
+              <div class="hero-telemetry-row" id="hero-telemetry-row" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="kpi-strip" aria-label="資料庫核心指標">
+            <div class="kpi-cell">
+              <span class="kpi-label">收錄汽車強國</span>
+              <strong class="kpi-value tabular-nums">10 <span class="kpi-unit">國</span></strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">最高峰值馬力</span>
+              <strong class="kpi-value tabular-nums" id="kpi-max-hp">2,107 <span class="kpi-unit">PS</span></strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">最快 0–100 km/h</span>
+              <strong class="kpi-value tabular-nums" id="kpi-best-accel">1.81 <span class="kpi-unit">秒</span></strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label">最高理論極速</span>
+              <strong class="kpi-value tabular-nums" id="kpi-max-speed">531 <span class="kpi-unit">km/h</span></strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 區塊二：各國代表車款庫與多維篩選 -->
+      <section id="garage" class="section-block" data-section="garage">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">01. 各國代表車庫</p>
+              <h2 class="section-title">依地區、動力形式與性能指標篩選</h2>
+            </div>
+            <p class="section-desc">
+              點選任一車款可開啟完整技術規格，或加入最多三輛車進行同場性能對決。
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-groups">
+              <div class="segmented-bar" id="region-filters" role="group" aria-label="洲別篩選">
+                <button type="button" class="seg-btn is-active" data-region="all">全部國家</button>
+                <button type="button" class="seg-btn" data-region="europe">歐洲</button>
+                <button type="button" class="seg-btn" data-region="asia">亞洲</button>
+                <button type="button" class="seg-btn" data-region="americas">美洲</button>
+              </div>
+
+              <div class="segmented-bar" id="powertrain-filters" role="group" aria-label="動力形式篩選">
+                <button type="button" class="seg-btn is-active" data-powertrain="all">全部動力</button>
+                <button type="button" class="seg-btn" data-powertrain="ice">純燃油</button>
+                <button type="button" class="seg-btn" data-powertrain="hybrid">油電混合</button>
+                <button type="button" class="seg-btn" data-powertrain="ev">純電動</button>
+              </div>
+            </div>
+
+            <div class="search-sort-group">
+              <label class="sr-only" for="car-search">搜尋國家或車款</label>
+              <input
+                id="car-search"
+                type="search"
+                class="input-control"
+                placeholder="搜尋國家、品牌或車款..."
+                autocomplete="off"
+              />
+
+              <label class="sr-only" for="car-sort">排序方式</label>
+              <select id="car-sort" class="select-control">
+                <option value="hp-desc">馬力由高到低</option>
+                <option value="accel-asc">零百加速最快</option>
+                <option value="speed-desc">極速由高到低</option>
+                <option value="pwr-desc">馬力重量比最佳</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="garage-status" class="garage-status" aria-live="polite"></div>
+          <div id="car-grid" class="car-grid"></div>
+        </div>
+      </section>
+
+      <!-- 區塊三：多國性能對決儀表板 -->
+      <section id="compare" class="section-block section-surface" data-section="compare">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">02. 性能對決儀表</p>
+              <h2 class="section-title">六軸性能雷達與實測參數橫向比對</h2>
+            </div>
+            <div class="preset-matchups" id="preset-matchups" aria-label="經典對決組合">
+              <button type="button" class="btn btn-subtle" data-preset="germany,italy">德義賽道之爭</button>
+              <button type="button" class="btn btn-subtle" data-preset="uk,usa">英美 V8 對決</button>
+              <button type="button" class="btn btn-subtle" data-preset="croatia,china,korea">純電陣容極限</button>
+              <button type="button" class="btn btn-subtle" data-preset="sweden,france">極速王者對話</button>
+            </div>
+          </div>
+
+          <div class="compare-selectors" id="compare-selectors">
+            <div class="selector-slot">
+              <label for="slot-0" class="slot-label slot-color-0">對決席位 A</label>
+              <select id="slot-0" class="select-control slot-select" data-slot="0"></select>
+            </div>
+            <div class="selector-slot">
+              <label for="slot-1" class="slot-label slot-color-1">對決席位 B</label>
+              <select id="slot-1" class="select-control slot-select" data-slot="1"></select>
+            </div>
+            <div class="selector-slot">
+              <label for="slot-2" class="slot-label slot-color-2">對決席位 C（選填）</label>
+              <select id="slot-2" class="select-control slot-select" data-slot="2"></select>
+            </div>
+          </div>
+
+          <div class="compare-workspace">
+            <div class="radar-panel">
+              <div class="panel-head">
+                <h3 class="panel-title">六維工程能力分佈圖</h3>
+                <span class="panel-note">數值經跨車系標準化至 0–100 分尺標</span>
+              </div>
+              <div id="radar-chart-container" class="radar-container"></div>
+              <div id="radar-legend" class="radar-legend"></div>
+            </div>
+
+            <div class="sprint-panel">
+              <div class="panel-head">
+                <h3 class="panel-title">關鍵性能指標比例條</h3>
+                <span class="panel-note">即時計算各項實測數據之相對領先幅度</span>
+              </div>
+              <div id="sprint-bars-container" class="sprint-bars"></div>
+            </div>
+          </div>
+
+          <div class="matrix-wrapper">
+            <table class="compare-table" id="compare-matrix">
+              <thead>
+                <tr id="compare-matrix-head"></tr>
+              </thead>
+              <tbody id="compare-matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 區塊四：全球性能數據排行表 -->
+      <section id="leaderboard" class="section-block" data-section="leaderboard">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">03. 全球數據總表</p>
+              <h2 class="section-title">十國旗艦車款完整性能排行榜</h2>
+            </div>
+            <button type="button" id="export-csv-btn" class="btn btn-secondary">匯出 CSV 數據表</button>
+          </div>
+
+          <div class="table-scroll">
+            <table class="leaderboard-table" id="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>國家 / 研發地</th>
+                  <th>代表車款</th>
+                  <th>動力架構</th>
+                  <th class="num-col">
+                    <button type="button" class="sort-th" data-sort-key="horsepower">最大馬力 (PS)</button>
+                  </th>
+                  <th class="num-col">
+                    <button type="button" class="sort-th" data-sort-key="torque">峰值扭力 (Nm)</button>
+                  </th>
+                  <th class="num-col">
+                    <button type="button" class="sort-th" data-sort-key="accelZeroToHundred">0–100 (秒)</button>
+                  </th>
+                  <th class="num-col">
+                    <button type="button" class="sort-th" data-sort-key="topSpeed">極速 (km/h)</button>
+                  </th>
+                  <th class="num-col">
+                    <button type="button" class="sort-th" data-sort-key="powerToWeight">推重比 (PS/t)</button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-title">全球汽車性能圖鑑</span>
+          <p class="footer-note">
+            純 HTML5、CSS3 與原生 JavaScript 建置，支援 GitHub Pages 靜態分支部署。數據依據各車廠原廠公佈與國際賽道實測基準整理。
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#overview" data-route-jump="overview">性能總覽</a>
+          <a href="#garage" data-route-jump="garage">國家車庫</a>
+          <a href="#compare" data-route-jump="compare">對決儀表</a>
+          <a href="#leaderboard" data-route-jump="leaderboard">數據排行</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 車款詳細規格抽屜 -->
+    <div id="car-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-dialog">
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="關閉視窗">關閉</button>
+        <div id="modal-body-content"></div>
+      </div>
+    </div>
+
+    <script defer src="js/data.js"></script>
+    <script defer src="js/charts.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>

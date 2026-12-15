@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="仰望 Yangwang U9 技術側面圖">
+  <defs>
+    <linearGradient id="bg-cn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#110d0f"/>
+      <stop offset="68%" stop-color="#1b1416"/>
+      <stop offset="100%" stop-color="#090708"/>
+    </linearGradient>
+    <radialGradient id="spot-cn" cx="50%" cy="55%" r="52%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#1c1917" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body-cn" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="50%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg-cn)"/>
+  <rect width="800" height="450" fill="url(#spot-cn)"/>
+  <g stroke="#44403c" stroke-width="0.6" opacity="0.45">
+    <line x1="60" y1="336" x2="740" y2="336"/>
+    <line x1="60" y1="120" x2="740" y2="120" stroke-dasharray="4 6"/>
+    <line x1="210" y1="90" x2="210" y2="365" stroke-dasharray="3 6"/>
+    <line x1="590" y1="90" x2="590" y2="365" stroke-dasharray="3 6"/>
+  </g>
+  <ellipse cx="400" cy="338" rx="285" ry="14" fill="#000000" opacity="0.72"/>
+  <!-- Electric hypercar wedge -->
+  <path d="M106 286 C112 256, 138 236, 198 220 L272 204 C324 166, 386 156, 466 160 C536 164, 594 192, 650 214 L692 222 L688 286 L112 292 Z" fill="url(#body-cn)" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.2"/>
+  <!-- Swan-neck carbon rear wing -->
+  <path d="M628 212 L642 162 L652 162 L642 212 Z" fill="#1c1917"/>
+  <path d="M610 156 L708 148 L712 158 L614 166 Z" fill="#0c0a09" stroke="#fbbf24" stroke-opacity="0.55"/>
+  <!-- Carbon side skirt & splitter -->
+  <path d="M104 286 L694 284 L688 296 L114 296 Z" fill="#0c0a09" stroke="#57534e"/>
+  <!-- Canopy -->
+  <path d="M294 204 C338 170, 396 162, 466 166 C508 168, 536 186, 552 206 L312 208 Z" fill="#09090b" opacity="0.9" stroke="#fbbf24" stroke-opacity="0.3"/>
+  <!-- C-shaped DRL -->
+  <path d="M126 254 C146 244, 166 238, 186 240" fill="none" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wheels -->
+  <g transform="translate(216 288)">
+    <circle r="48" fill="#09090b" stroke="#44403c" stroke-width="2"/>
+    <circle r="33" fill="#1c1917" stroke="#a8a29e" stroke-width="1.5"/>
+    <g stroke="#e7e5e4" stroke-width="2">
+      <line x1="0" y1="-31" x2="0" y2="31"/>
+      <line x1="-31" y1="0" x2="31" y2="0"/>
+      <line x1="-22" y1="-22" x2="22" y2="22"/>
+      <line x1="-22" y1="22" x2="22" y2="-22"/>
+    </g>
+    <circle r="8" fill="#f59e0b"/>
+  </g>
+  <g transform="translate(574 288)">
+    <circle r="50" fill="#09090b" stroke="#44403c" stroke-width="2"/>
+    <circle r="35" fill="#1c1917" stroke="#a8a29e" stroke-width="1.5"/>
+    <g stroke="#e7e5e4" stroke-width="2">
+      <line x1="0" y1="-33" x2="0" y2="33"/>
+      <line x1="-33" y1="0" x2="33" y2="0"/>
+      <line x1="-23" y1="-23" x2="23" y2="23"/>
+      <line x1="-23" y1="23" x2="23" y2="-23"/>
+    </g>
+    <circle r="8" fill="#f59e0b"/>
+  </g>
+  <text x="64" y="54" fill="#fbbf24" font-family="monospace" font-size="12" letter-spacing="2">CHINA · SHENZHEN · QUAD-MOTOR E4 EV</text>
+  <text x="64" y="395" fill="#78716c" font-family="monospace" font-size="11">CHASSIS PROFILE // 1,306 PS · DISUS-X ACTIVE SUSPENSION</text>
+</svg>

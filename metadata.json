@@ -1,0 +1,6 @@
+{
+  "name": "全球汽車性能圖鑑 — 各國代表車款性能比較平台",
+  "description": "使用純 HTML、CSS 與 JavaScript 建置的全球各國代表性汽車性能比較單頁式應用程式（SPA），支援多國數據篩選、六軸性能雷達圖、雙車／三車對決與排序匯出。",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
