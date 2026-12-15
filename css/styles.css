@@ -265,6 +265,30 @@ a {
   color: var(--accent-primary-hover);
 }
 
+.btn-fav {
+  background: var(--bg-input);
+  border-color: var(--border-hairline);
+  color: var(--text-secondary);
+}
+
+.btn-fav:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.btn-fav.is-favorited {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #7dd3fc;
+}
+
+.btn-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
 .input-control,
 .select-control {
   min-height: 40px;
@@ -575,6 +599,31 @@ a {
    Garage Filters & Car Grid
    ========================================================================== */
 
+.garage-view-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.view-tabs-bar .seg-btn {
+  padding: 8px 16px;
+  font-weight: 600;
+}
+
+.favorites-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.favorites-quick-actions[hidden] {
+  display: none;
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -719,6 +768,10 @@ a {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-top: 16px;
+}
+
+.card-actions .btn-fav {
+  grid-column: 1 / -1;
 }
 
 .empty-state {

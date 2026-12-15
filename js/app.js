@@ -3,15 +3,18 @@
   'use strict';
 
   var STORAGE_KEY = 'global_car_duel_ids_v1';
+  var FAVORITES_STORAGE_KEY = 'global_car_favorites_v1';
   var cars = Array.isArray(window.CAR_DATABASE) ? window.CAR_DATABASE : [];
 
   var state = {
     featuredId: 'germany',
+    garageView: 'all',
     region: 'all',
     powertrain: 'all',
     search: '',
     garageSort: 'hp-desc',
     compareIds: loadSavedCompareIds(),
+    favoriteIds: loadSavedFavoriteIds(),
     tableSortKey: 'horsepower',
     tableSortDir: 'desc',
     lastFocusedEl: null
@@ -43,6 +46,47 @@
     } catch (_err) {
       // 忽略儲存例外
     }
+  }
+
+  function loadSavedFavoriteIds() {
+    try {
+      var raw = window.localStorage.getItem(FAVORITES_STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return parsed.filter(function (id) {
+            return cars.some(function (c) {
+              return c.id === id;
+            });
+          });
+        }
+      }
+    } catch (_err) {
+      // 忽略無痕模式或儲存權限限制
+    }
+    return [];
+  }
+
+  function saveFavoriteIds() {
+    try {
+      window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(state.favoriteIds));
+    } catch (_err) {
+      // 忽略儲存例外
+    }
+  }
+
+  function isFavorite(carId) {
+    return state.favoriteIds.indexOf(carId) !== -1;
+  }
+
+  function bookmarkSvg(filled) {
+    return (
+      '<svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="' +
+      (filled ? 'currentColor' : 'none') +
+      '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>' +
+      '</svg>'
+    );
   }
 
   function getCarById(id) {
@@ -181,6 +225,7 @@
     var q = state.search.trim().toLowerCase();
 
     var list = cars.filter(function (car) {
+      if (state.garageView === 'favorites' && !isFavorite(car.id)) return false;
       if (state.region !== 'all' && car.region !== state.region) return false;
       if (state.powertrain !== 'all' && car.powertrainType !== state.powertrain) return false;
       if (q) {
@@ -217,14 +262,82 @@
     return list;
   }
 
+  function updateGarageViewTabsUI() {
+    var allCountEl = document.getElementById('garage-all-count');
+    var favCountEl = document.getElementById('garage-fav-count');
+    var quickActions = document.getElementById('favorites-quick-actions');
+    var compareFavsBtn = document.getElementById('compare-favorites-btn');
+
+    if (allCountEl) allCountEl.textContent = '(' + cars.length + ')';
+    if (favCountEl) favCountEl.textContent = '(' + state.favoriteIds.length + ')';
+
+    document.querySelectorAll('#garage-view-tabs [data-garage-view]').forEach(function (tabBtn) {
+      var view = tabBtn.getAttribute('data-garage-view');
+      var active = state.garageView === view;
+      tabBtn.classList.toggle('is-active', active);
+      tabBtn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    if (quickActions) {
+      var showQuick = state.garageView === 'favorites' && state.favoriteIds.length > 0;
+      quickActions.hidden = !showQuick;
+    }
+
+    if (compareFavsBtn) {
+      compareFavsBtn.hidden = state.favoriteIds.length < 2;
+    }
+  }
+
+  function setGarageView(viewName) {
+    state.garageView = viewName === 'favorites' ? 'favorites' : 'all';
+    updateGarageViewTabsUI();
+    renderGarage();
+  }
+
+  function toggleFavoriteCar(carId) {
+    var idx = state.favoriteIds.indexOf(carId);
+    if (idx !== -1) {
+      state.favoriteIds.splice(idx, 1);
+    } else {
+      state.favoriteIds.push(carId);
+    }
+    saveFavoriteIds();
+    updateGarageViewTabsUI();
+    renderGarage();
+  }
+
+  function clearAllFavorites() {
+    state.favoriteIds = [];
+    saveFavoriteIds();
+    updateGarageViewTabsUI();
+    renderGarage();
+  }
+
+  function compareTopFavorites() {
+    if (state.favoriteIds.length < 2) return;
+    state.compareIds = state.favoriteIds.slice(0, 3);
+    saveCompareIds();
+    updateDuelCountUI();
+    renderGarage();
+    renderCompareDashboard();
+    scrollToSection('compare');
+  }
+
   function renderGarage() {
     var grid = document.getElementById('car-grid');
     var statusEl = document.getElementById('garage-status');
     if (!grid) return;
 
+    updateGarageViewTabsUI();
+
     var filtered = getFilteredGarageCars();
     if (statusEl) {
-      statusEl.textContent = '目前顯示 ' + filtered.length + ' / ' + cars.length + ' 個國家代表車款';
+      if (state.garageView === 'favorites') {
+        statusEl.textContent =
+          '我的收藏清單：顯示 ' + filtered.length + ' / 共收藏 ' + state.favoriteIds.length + ' 輛車款';
+      } else {
+        statusEl.textContent = '目前顯示 ' + filtered.length + ' / ' + cars.length + ' 個國家代表車款';
+      }
     }
 
     grid.innerHTML = '';
@@ -232,21 +345,38 @@
     if (filtered.length === 0) {
       var empty = document.createElement('div');
       empty.className = 'empty-state';
-      empty.innerHTML =
-        '<h3>找不到符合條件的國家車款</h3>' +
-        '<p>請嘗試清除關鍵字或切換洲別與動力形式篩選條件。</p>' +
-        '<button type="button" id="reset-garage-filters" class="btn btn-primary">重設全部篩選條件</button>';
-      grid.appendChild(empty);
 
-      var resetBtn = document.getElementById('reset-garage-filters');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', resetGarageFilters);
+      if (state.garageView === 'favorites' && state.favoriteIds.length === 0) {
+        empty.innerHTML =
+          '<h3>收藏清單目前為空</h3>' +
+          '<p>在各國車庫卡片上點擊「加入收藏夾」，即可將喜愛的性能車款儲存到此清單。</p>' +
+          '<button type="button" id="go-all-garage-btn" class="btn btn-primary">瀏覽全部國家車庫</button>';
+        grid.appendChild(empty);
+
+        var goAllBtn = document.getElementById('go-all-garage-btn');
+        if (goAllBtn) {
+          goAllBtn.addEventListener('click', function () {
+            setGarageView('all');
+          });
+        }
+      } else {
+        empty.innerHTML =
+          '<h3>找不到符合條件的國家車款</h3>' +
+          '<p>請嘗試清除關鍵字或切換洲別與動力形式篩選條件。</p>' +
+          '<button type="button" id="reset-garage-filters" class="btn btn-primary">重設全部篩選條件</button>';
+        grid.appendChild(empty);
+
+        var resetBtn = document.getElementById('reset-garage-filters');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', resetGarageFilters);
+        }
       }
       return;
     }
 
     filtered.forEach(function (car) {
       var isInDuel = state.compareIds.indexOf(car.id) !== -1;
+      var favorited = isFavorite(car.id);
       var card = document.createElement('article');
       card.className = 'car-card' + (isInDuel ? ' is-in-duel' : '');
 
@@ -310,8 +440,18 @@
         toggleCompareCar(car.id);
       });
 
+      var favBtn = document.createElement('button');
+      favBtn.type = 'button';
+      favBtn.className = 'btn btn-fav' + (favorited ? ' is-favorited' : '');
+      favBtn.setAttribute('aria-pressed', favorited ? 'true' : 'false');
+      favBtn.innerHTML = bookmarkSvg(favorited) + '<span>' + (favorited ? '已收藏（點擊移除）' : '加入收藏夾') + '</span>';
+      favBtn.addEventListener('click', function () {
+        toggleFavoriteCar(car.id);
+      });
+
       actions.appendChild(detailBtn);
       actions.appendChild(duelBtn);
+      actions.appendChild(favBtn);
 
       body.appendChild(meta);
       body.appendChild(title);
@@ -667,6 +807,7 @@
 
     state.lastFocusedEl = triggerEl || document.activeElement;
     var isInDuel = state.compareIds.indexOf(car.id) !== -1;
+    var favorited = isFavorite(car.id);
 
     body.innerHTML =
       '<img id="modal-car-img" class="modal-hero-img" src="' +
@@ -713,6 +854,15 @@
       '<button type="button" id="modal-duel-toggle" class="btn btn-primary">' +
       (isInDuel ? '前往對決儀表板檢視' : '加入對決儀表板') +
       '</button>' +
+      '<button type="button" id="modal-fav-toggle" class="btn btn-fav' +
+      (favorited ? ' is-favorited' : '') +
+      '" aria-pressed="' +
+      (favorited ? 'true' : 'false') +
+      '">' +
+      bookmarkSvg(favorited) +
+      '<span>' +
+      (favorited ? '已收藏（點擊移除）' : '加入收藏夾') +
+      '</span></button>' +
       '<button type="button" id="modal-spotlight-btn" class="btn btn-secondary">設為首頁焦點車款</button>' +
       '</div>';
 
@@ -726,6 +876,18 @@
         }
         closeCarModal();
         scrollToSection('compare');
+      });
+    }
+
+    var modalFavBtn = document.getElementById('modal-fav-toggle');
+    if (modalFavBtn) {
+      modalFavBtn.addEventListener('click', function () {
+        toggleFavoriteCar(car.id);
+        var nowFav = isFavorite(car.id);
+        modalFavBtn.classList.toggle('is-favorited', nowFav);
+        modalFavBtn.setAttribute('aria-pressed', nowFav ? 'true' : 'false');
+        modalFavBtn.innerHTML =
+          bookmarkSvg(nowFav) + '<span>' + (nowFav ? '已收藏（點擊移除）' : '加入收藏夾') + '</span>';
       });
     }
 
@@ -760,7 +922,14 @@
      ======================================================================== */
 
   function scrollToSection(sectionId) {
-    var target = document.getElementById(sectionId);
+    var domTargetId = sectionId === 'favorites' ? 'garage' : sectionId;
+    if (sectionId === 'favorites') {
+      setGarageView('favorites');
+    } else if (sectionId === 'garage') {
+      setGarageView('all');
+    }
+
+    var target = document.getElementById(domTargetId);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -775,8 +944,9 @@
   }
 
   function setActiveNav(sectionId) {
+    var navId = sectionId === 'garage' && state.garageView === 'favorites' ? 'favorites' : sectionId;
     document.querySelectorAll('.nav-link').forEach(function (link) {
-      link.classList.toggle('is-active', link.getAttribute('data-route') === sectionId);
+      link.classList.toggle('is-active', link.getAttribute('data-route') === navId);
     });
   }
 
@@ -811,6 +981,25 @@
         }
       });
     });
+
+    // 車庫檢視頁籤切換（全部車庫 / 我的收藏清單）
+    document.querySelectorAll('#garage-view-tabs [data-garage-view]').forEach(function (tabBtn) {
+      tabBtn.addEventListener('click', function () {
+        var view = tabBtn.getAttribute('data-garage-view');
+        setGarageView(view);
+        setActiveNav(view === 'favorites' ? 'favorites' : 'garage');
+      });
+    });
+
+    var clearFavBtn = document.getElementById('clear-favorites-btn');
+    if (clearFavBtn) {
+      clearFavBtn.addEventListener('click', clearAllFavorites);
+    }
+
+    var compareFavsBtn = document.getElementById('compare-favorites-btn');
+    if (compareFavsBtn) {
+      compareFavsBtn.addEventListener('click', compareTopFavorites);
+    }
 
     var headerDuelBtn = document.getElementById('header-duel-btn');
     if (headerDuelBtn) {
@@ -945,7 +1134,10 @@
 
     if (window.location.hash) {
       var hashId = window.location.hash.replace('#', '');
-      if (document.getElementById(hashId)) {
+      if (hashId === 'favorites') {
+        setGarageView('favorites');
+        setActiveNav('favorites');
+      } else if (document.getElementById(hashId)) {
         setActiveNav(hashId);
       }
     }

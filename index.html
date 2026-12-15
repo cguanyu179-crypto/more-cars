@@ -33,6 +33,7 @@
         <nav class="main-nav" aria-label="主要導覽">
           <a href="#overview" class="nav-link is-active" data-route="overview">性能總覽</a>
           <a href="#garage" class="nav-link" data-route="garage">國家車庫</a>
+          <a href="#favorites" class="nav-link" data-route="favorites">收藏清單</a>
           <a href="#compare" class="nav-link" data-route="compare">對決儀表</a>
           <a href="#leaderboard" class="nav-link" data-route="leaderboard">數據排行</a>
         </nav>
@@ -124,6 +125,40 @@
             <p class="section-desc">
               點選任一車款可開啟完整技術規格，或加入最多三輛車進行同場性能對決。
             </p>
+          </div>
+
+          <div class="garage-view-tabs-row">
+            <div class="segmented-bar view-tabs-bar" id="garage-view-tabs" role="tablist" aria-label="車庫檢視頁籤">
+              <button
+                type="button"
+                class="seg-btn is-active"
+                id="tab-garage-all"
+                role="tab"
+                aria-selected="true"
+                data-garage-view="all"
+              >
+                全部車庫 <span id="garage-all-count" class="tabular-nums">(10)</span>
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                id="tab-garage-favorites"
+                role="tab"
+                aria-selected="false"
+                data-garage-view="favorites"
+              >
+                我的收藏清單 <span id="garage-fav-count" class="tabular-nums">(0)</span>
+              </button>
+            </div>
+
+            <div class="favorites-quick-actions" id="favorites-quick-actions" hidden>
+              <button type="button" id="compare-favorites-btn" class="btn btn-secondary">
+                前兩輛送入對決
+              </button>
+              <button type="button" id="clear-favorites-btn" class="btn btn-subtle">
+                清空收藏清單
+              </button>
+            </div>
           </div>
 
           <div class="toolbar">
@@ -283,6 +318,7 @@
         <div class="footer-links">
           <a href="#overview" data-route-jump="overview">性能總覽</a>
           <a href="#garage" data-route-jump="garage">國家車庫</a>
+          <a href="#favorites" data-route-jump="favorites">收藏清單</a>
           <a href="#compare" data-route-jump="compare">對決儀表</a>
           <a href="#leaderboard" data-route-jump="leaderboard">數據排行</a>
         </div>
